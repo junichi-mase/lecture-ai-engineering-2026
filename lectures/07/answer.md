@@ -182,9 +182,14 @@ AIアプリケーションを実際にクラウドへデプロイすることで
 
 ## 片付け
 
-<!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
-     期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
+- 片付けの状況：済（2026年12月6日）
+- `terraform destroy` の最後の行：Codespacesの再読み込みによりログが消失したため取得できなかった。ただし、terraform state listで管理対象リソースが0件であることを確認した。
+- state 用のバケットの削除（`delete-state-bucket.sh` の実行結果）：
 
-- 片付けの状況：後で行う（基礎課題の提出後）
-- `terraform destroy` の最後の行：
-- state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+```text
+Versions: 11 件を削除しました。
+DeleteMarkers: 5 件を削除しました。
+バケット simplechat-tfstate-XXXXXXXXXXXX-us-east-1 を削除しました。
+```
+
+Terraformの管理対象リソースが残っていないことを確認した後、state保存用S3バケットを削除した。
